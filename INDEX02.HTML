@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>預防及打擊家庭暴力法 題庫系統（專業版）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Chart.js 用於統計圖表 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- QRCode.js 用於 QR Code 產生 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #f4f4f6;
+      --card-bg: #ffffff;
+      --text: #222;
+      --muted: #666;
+      --border: #e2e2e8;
+      --primary: #2f54eb;
+      --primary-soft: #f4f4ff;
+      --success: #389e0d;
+      --danger: #cf1322;
+    }
+    body.dark {
+      --bg: #111827;
+      --card-bg: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #374151;
+      --primary: #60a5fa;
+      --primary-soft: #1d283a;
+      --success: #4ade80;
+      --danger: #fb7185;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .app {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 16px 12px 40px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+    .title-block .subtitle {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .top-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill-btn {
+      border-radius: 999px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pill-btn span { font-size: 1rem; }
+    .pill-btn.active { border-color: var(--primary); }
+
+    nav { margin: 8px 0 16px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .info-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .info-pill {
+      background: var(--card-bg);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(15, 15, 30, 0.06);
+    }
+    .card h2 {
+      font-size: 1.1rem;
+      margin: 0 0 6px;
+    }
+    .card p {
+      font-size: 0.9rem;
+      margin: 4px 0;
+      color: var(--muted);
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .q-index {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .q-difficulty {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .q-chapter {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .q-text {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+    }
+    @media (max-width: 640px) {
+      .options { grid-template-columns: 1fr; }
+    }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 0.9rem;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .option-label:hover {
+      background: var(--primary-soft);
+    }
+    .option-label.correct {
+      background: #e6ffed;
+      border-color: var(--success);
+    }
+    body.dark .option-label.correct {
+      background: #064e3b;
+    }
+    .option-label.incorrect {
+      background: #fff1f0;
+      border-color: var(--danger);
+    }
+    body.dark .option-label.incorrect {
+      background: #7f1d1d;
+    }
+    .option-label.unanswered {
+      background: #fffbe6;
+      border-color: #facc15;
+    }
+    body.dark .option-label.unanswered {
+      background: #78350f;
+    }
+    .option-letter {
+      font-weight: 600;
+      min-width: 20px;
+    }
+
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-start;
+    }
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 7px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      min-width: 110px;
+    }
+    button.secondary {
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.ghost {
+      background: transparent;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      min-width: auto;
+    }
+    button:active { transform: translateY(1px); }
+
+    .timer {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--danger);
+    }
+
+    .result-panel {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+    }
+    .result-score {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .result-status.pass {
+      color: var(--success);
+      font-weight: 600;
+    }
+    .result-status.fail {
+      color: var(--danger);
+      font-weight: 600;
+    }
+    .small-note {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .select-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    select, input[type="number"] {
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    .explanation {
+      font-size: 0.85rem;
+      margin-top: 4px;
+      color: var(--muted);
+      border-left: 3px solid var(--border);
+      padding-left: 8px;
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin-top: 12px;
+    }
+
+    #qrcode {
+      width: 160px;
+      height: 160px;
+      margin-top: 8px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-block">
+        <h1>《預防及打擊家庭暴力法》在線題庫系統</h1>
+        <p class="subtitle">正式考試 · 練習模式 · 錯題本 · 成績統計 · 深色模式</p>
+      </div>
+      <div class="top-controls">
+        <button id="theme-toggle" class="pill-btn">
+          <span>🌓</span><span id="theme-label">深色模式</span>
+        </button>
+      </div>
+    </header>
+
+    <nav>
+      <div class="tabs">
+        <button class="tab-btn active" data-section="home">首頁</button>
+        <button class="tab-btn" data-section="exam">正式考試</button>
+        <button class="tab-btn" data-section="practice">練習模式</button>
+        <button class="tab-btn" data-section="wrongbook">錯題本</button>
+        <button class="tab-btn" data-section="stats">成績統計</button>
+      </div>
+    </nav>
+
+    <!-- 首頁 -->
+    <section id="home" class="section">
+      <div class="card">
+        <h2>歡迎使用家庭暴力法題庫系統</h2>
+        <p>這個系統專門針對《預防及打擊家庭暴力法》設計，支援：</p>
+        <ul>
+          <li>✅ 100 題單選題（每題 1 分，80 分為合格）</li>
+          <li>✅ 正式考試模式（倒數計時，自動交卷）</li>
+          <li>✅ 練習模式（即時看答案與簡易解析）</li>
+          <li>✅ 錯題本練習（自動記錄錯題）</li>
+          <li>✅ 本機成績統計圖表（不需伺服器）</li>
+          <li>✅ 深色模式，適合長時間練習</li>
+          <li>✅ QR Code 分享，讓大眾用手機作答</li>
+        </ul>
+        <div class="actions">
+          <button data-section-jump="exam">開始正式考試</button>
+          <button class="secondary" data-section-jump="practice">先去練習幾題</button>
+        </div>
+        <p class="small-note">
+          所有資料只儲存在使用者的瀏覽器（LocalStorage），不會上傳伺服器。
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>分享給大眾作答（QR Code）</h2>
+        <p>把這個 QR Code 印出或投影，其他人用手機掃描就能進入本系統。</p>
+        <div id="qrcode"></div>
+        <button class="ghost" id="regen-qrcode">重新產生 QR Code</button>
+      </div>
+    </section>
+
+    <!-- 正式考試 -->
+    <section id="exam" class="section hidden">
+      <div class="info-bar">
+        <div class="info-pill" id="exam-count-pill"></div>
+        <div class="info-pill">每題 1 分 · 80 分合格</div>
+        <div class="info-pill timer" id="exam-timer">尚未開始計時</div>
+      </div>
+
+      <div class="card">
+        <h2>正式考試模式</h2>
+        <p>本模式會使用全部 100 題，以隨機順序出題，你可以在限定時間內完成並一次交卷。</p>
+        <div class="select-row">
+          <span style="font-size:0.85rem;">考試時間：</span>
+          <select id="exam-duration">
+            <option value="30">30 分鐘</option>
+            <option value="45">45 分鐘</option>
+            <option value="60" selected>60 分鐘</option>
+            <option value="90">90 分鐘</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button id="exam-start-btn">開始考試</button>
+          <button id="exam-submit-btn" class="secondary">交卷</button>
+        </div>
+        <p class="small-note">
+          開始後會啟動倒數計時，時間到會自動交卷並計算成績。
+        </p>
+      </div>
+
+      <div id="exam-questions-container"></div>
+      <div id="exam-result" class="result-panel hidden">
+        <div class="result-score" id="exam-score-text"></div>
+        <div class="result-status" id="exam-status-text"></div>
+        <div id="exam-detail-text" style="font-size:0.9rem; margin-top:4px;"></div>
+        <p class="small-note">你可以切換到「錯題本」或「成績統計」查看進一步分析。</p>
+      </div>
+    </section>
+
+    <!-- 練習模式 -->
+    <section id="practice" class="section hidden">
+      <div class="info-bar">
+        <div class="info-pill" id="practice-count-pill"></div>
+        <div class="info-pill">即時顯示正確答案與簡易解析</div>
+      </div>
+
+      <div class="card">
+        <h2>練習模式</h2>
+        <div class="select-row">
+          <label style="font-size:0.85rem;">
+            章節：
+            <select id="practice-chapter">
+              <option value="all">全部章節</option>
+              <option value="1">第 1 章 · 一般規定</option>
+              <option value="2">第 2 章 · 行政安排</option>
+              <option value="3">第 3 章 · 預防</option>
+              <option value="4">第 4 章 · 保護及援助</option>
+              <option value="5">第 5 章 · 處罰制度</option>
+              <option value="6">第 6 章 · 最後規定</option>
+            </select>
+          </label>
+
+          <label style="font-size:0.85rem;">
+            題數：
+            <input type="number" id="practice-count" min="1" max="100" value="20" />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="practice-start-btn">開始練習</button>
+          <button id="practice-clear-btn" class="secondary">清除練習題目</button>
+        </div>
+        <p class="small-note">
+          點選選項後，系統會立即告訴你正誤並顯示簡單的提示文字。
+        </p>
+      </div>
+
+      <div id="practice-questions-container"></div>
+    </section>
+
+    <!-- 錯題本 -->
+    <section id="wrongbook" class="section hidden">
+      <div class="info-bar">
+        <div class="info-pill" id="wrong-count-pill"></div>
+        <div class="info-pill">自動記錄你在正式考試中的錯題</div>
+      </div>
+
+      <div class="card">
+        <h2>錯題練習</h2>
+        <p>以下題目是你在正式考試模式中曾答錯的題，你可以重練並逐題消化。</p>
+        <div class="actions">
+          <button id="wrong-refresh-btn">重新載入錯題</button>
+          <button id="wrong-clear-btn" class="secondary">清空錯題本</button>
+        </div>
+      </div>
+
+      <div id="wrong-questions-container"></div>
+    </section>
+
+    <!-- 成績統計 -->
+    <section id="stats" class="section hidden">
+      <div class="card">
+        <h2>歷次成績統計</h2>
+        <p>這裡會顯示你在本機上所有正式考試的歷史紀錄。</p>
+        <div id="stats-summary" style="font-size:0.9rem; color:var(--muted); margin-top:6px;"></div>
+
+        <div class="chart-container">
+          <canvas id="score-chart"></canvas>
+        </div>
+        <div class="chart-container">
+          <canvas id="pass-rate-chart"></canvas>
+        </div>
+
+        <div class="actions">
+          <button id="stats-refresh-btn">更新統計資料</button>
+          <button id="stats-clear-btn" class="secondary">清除所有成績紀錄</button>
+        </div>
+        <p class="small-note">成績資料僅儲存在瀏覽器的 LocalStorage 中。</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ========= 1. 你的原本 100 題題庫，原封不動放在這裡 =========
+    const questions = [
+      {
+        id: 1,
+        difficulty: "基礎",
+        text: "本法的中文名稱是？",
+        options: [
+          "《預防及打擊家庭暴力法》",
+          "《家庭關係法》",
+          "《反暴力條例》",
+          "《維護公共秩序法》"
+        ],
+        correct: 0
+      },
+      {
+        id: 2,
+        difficulty: "基礎",
+        text: "本法是根據哪一部法律制定？",
+        options: [
+          "《民法典》",
+          "《澳門特別行政區基本法》",
+          "《個人資料保護法》",
+          "《刑法典》"
+        ],
+        correct: 1
+      },
+      {
+        id: 3,
+        difficulty: "基礎",
+        text: "本法的其中一個目的，是促進下列哪一項？",
+        options: [
+          "市場競爭",
+          "家庭和諧",
+          "國際貿易",
+          "公務員福利"
+        ],
+        correct: 1
+      },
+      {
+        id: 4,
+        difficulty: "基礎",
+        text: "本法強調尊重哪一項原則？",
+        options: [
+          "平等與不歧視",
+          "效率優先",
+          "稅收中立",
+          "行政保密"
+        ],
+        correct: 0
+      },
+      {
+        id: 5,
+        difficulty: "基礎",
+        text: "下列何者不是本法所指的跨範疇措施？",
+        options: [
+          "預防性",
+          "保護性",
+          "處罰性",
+          "貿易性"
+        ],
+        correct: 3
+      },
+      {
+        id: 6,
+        difficulty: "基礎",
+        text: "依本法，「家庭暴力」主要是指在親屬或等同關係內的：",
+        options: [
+          "任何財產爭議",
+          "任何身體、精神或性的虐待",
+          "任何語言不合",
+          "任何經濟糾紛"
+        ],
+        correct: 1
+      },
+      {
+        id: 7,
+        difficulty: "基礎",
+        text: "下列哪一種關係屬於本法的適用範圍？",
+        options: [
+          "同事關係",
+          "鄰里關係",
+          "前配偶之間的關係",
+          "純商業往來"
+        ],
+        correct: 2
+      },
+      {
+        id: 8,
+        difficulty: "基礎",
+        text: "下列哪一種人際關係通常不在本法「家庭暴力」的範圍內？",
+        options: [
+          "類似配偶狀況下共同生活的人",
+          "有共同第一親等直系血親卑親屬的人",
+          "監護關係",
+          "網上匿名聊天對象"
+        ],
+        correct: 3
+      },
+      {
+        id: 9,
+        difficulty: "基礎",
+        text: "本法特別強調對哪一類群體的權利保護？",
+        options: [
+          "兒童、長者、殘疾人士等脆弱群體",
+          "外地遊客",
+          "公司股東",
+          "網絡使用者"
+        ],
+        correct: 0
+      },
+      {
+        id: 10,
+        difficulty: "基礎",
+        text: "透過調解修復受害人與侵害人關係，屬於哪一類措施？",
+        options: [
+          "預防性措施",
+          "保護性措施",
+          "處罰性措施",
+          "修復性措施"
+        ],
+        correct: 3
+      },
+      {
+        id: 11,
+        difficulty: "基礎",
+        text: "哪一個公共實體負責協調家庭暴力預防工作？",
+        options: [
+          "司法警察局",
+          "社會工作局",
+          "衛生局",
+          "教育暨青年局"
+        ],
+        correct: 1
+      },
+      {
+        id: 12,
+        difficulty: "基礎",
+        text: "其他公共或私人實體在社工局要求下對本法的執行應如何？",
+        options: [
+          "沒有合作義務",
+          "只有在收費下才合作",
+          "有配合的義務",
+          "只需口頭支持"
+        ],
+        correct: 2
+      },
+      {
+        id: 13,
+        difficulty: "基礎",
+        text: "懷疑或獲悉有家庭暴力時，以下哪類專業人員有告知社工局的義務？",
+        options: [
+          "醫護、教學、社會服務等相關人員",
+          "旅行社職員",
+          "銀行前線職員",
+          "餐飲服務員"
+        ],
+        correct: 0
+      },
+      {
+        id: 14,
+        difficulty: "基礎",
+        text: "中央紀錄的目的不包括下列哪一項？",
+        options: [
+          "收集研究家庭暴力資料",
+          "識別行為模式及應對方式",
+          "開展預防及打擊活動",
+          "公開個案細節供大眾查閱"
+        ],
+        correct: 3
+      },
+      {
+        id: 15,
+        difficulty: "基礎",
+        text: "中央紀錄在處理資料時必須：",
+        options: [
+          "完全公開個案資料",
+          "只保存侵害人資料",
+          "確保尊重相關人士的隱私",
+          "只供警方使用"
+        ],
+        correct: 2
+      },
+      {
+        id: 16,
+        difficulty: "中等",
+        text: "社工局在處理與家庭暴力相關的個人資料時，可以：",
+        options: [
+          "不得與任何機構互動",
+          "僅以紙本方式保存，不得互聯",
+          "透過資料互聯與其他實體互換及使用資料",
+          "隨意對外出售資料"
+        ],
+        correct: 2
+      },
+      {
+        id: 17,
+        difficulty: "中等",
+        text: "違反本法規定的職業保密義務，可能承擔的責任是：",
+        options: [
+          "只有紀律責任",
+          "只有民事責任",
+          "只有刑事責任",
+          "紀律、民事及刑事責任"
+        ],
+        correct: 3
+      },
+      {
+        id: 18,
+        difficulty: "中等",
+        text: "預防家庭暴力的宣傳教育工作主要針對：",
+        options: [
+          "學校、社區及社會傳媒",
+          "只有網上平台",
+          "只有法院",
+          "只有宗教團體"
+        ],
+        correct: 0
+      },
+      {
+        id: 19,
+        difficulty: "中等",
+        text: "在家庭暴力危險情況的跟進中，以下哪一項屬於必須遵守的原則？",
+        options: [
+          "儘量公開個案細節",
+          "以兒童的最大利益為依歸（如涉及兒童）",
+          "以侵害人的工作穩定為優先",
+          "只考慮經濟損失"
+        ],
+        correct: 1
+      },
+      {
+        id: 20,
+        difficulty: "中等",
+        text: "向受害人提供支援的一般前提是：",
+        options: [
+          "受害人自願同意且明白支援內容",
+          "侵害人同意",
+          "社團一致同意",
+          "媒體報導後才可介入"
+        ],
+        correct: 0
+      },
+      {
+        id: 21,
+        difficulty: "中等",
+        text: "未滿 16 歲受害人，通常由誰代為同意提供支援？",
+        options: [
+          "任何成年親友",
+          "行使親權者或監護人等",
+          "班主任",
+          "鄰居"
+        ],
+        correct: 1
+      },
+      {
+        id: 22,
+        difficulty: "中等",
+        text: "在何種情況下，可以不經法定代理人同意而提供支援？",
+        options: [
+          "代理人客觀上不能同意，或同意只能由侵害人作出",
+          "媒體大肆報導案件",
+          "案件引起社會關注",
+          "受害人拒絕任何支援"
+        ],
+        correct: 0
+      },
+      {
+        id: 23,
+        difficulty: "中等",
+        text: "保護及援助措施可以延伸至哪些人？",
+        options: [
+          "只限受害人本人",
+          "與受害人或危險者同住的家庭成員",
+          "同事與上司",
+          "社工局職員"
+        ],
+        correct: 1
+      },
+      {
+        id: 24,
+        difficulty: "進階",
+        text: "下列哪一項屬於一般保護措施？",
+        options: [
+          "暫時安置於社會服務設施",
+          "強制損害賠償",
+          "吊銷駕照",
+          "限制出境"
+        ],
+        correct: 0
+      },
+      {
+        id: 25,
+        difficulty: "進階",
+        text: "家庭暴力受害人因暴力造成的傷害，在公共衛生機構接受治療時：",
+        options: [
+          "一律由受害人自費",
+          "費用不可向任何人追討",
+          "衛生機構可向侵害人追償相關費用及利息",
+          "一律由社團承擔"
+        ],
+        correct: 2
+      },
+      {
+        id: 26,
+        difficulty: "中等",
+        text: "家庭暴力一般保護措施中，下列哪一項屬於法律資訊相關的支援？",
+        options: [
+          "免費心理評估",
+          "個人及家庭輔導",
+          "提供法律資訊及諮詢服務",
+          "強制治療侵害人"
+        ],
+        correct: 2
+      },
+      {
+        id: 27,
+        difficulty: "基礎",
+        text: "一般保護措施可由哪些單位提供？",
+        options: [
+          "只能由社工局",
+          "只能由法院",
+          "社工局或其他公共/私人實體",
+          "只能由警察局"
+        ],
+        correct: 2
+      },
+      {
+        id: 28,
+        difficulty: "基礎",
+        text: "警方在家庭暴力案件中應提供的保護措施不包括：",
+        options: [
+          "護送至醫療機構",
+          "護送取回物品",
+          "護送至社會服務設施",
+          "為侵害人提供律師"
+        ],
+        correct: 3
+      },
+      {
+        id: 29,
+        difficulty: "中等",
+        text: "警察保護措施的目的主要是：",
+        options: [
+          "保障受害人或處於危險情況者的人身安全",
+          "直接調停家庭糾紛",
+          "監督受害人的日常活動",
+          "強制受害人報案"
+        ],
+        correct: 0
+      },
+      {
+        id: 30,
+        difficulty: "中等",
+        text: "家庭暴力罪的基本刑罰為：",
+        options: [
+          "罰金",
+          "3 個月至 1 年徒刑",
+          "1 年至 5 年徒刑",
+          "10 年以上徒刑"
+        ],
+        correct: 2
+      },
+      {
+        id: 31,
+        difficulty: "進階",
+        text: "若家庭暴力行為呈現特別可譴責或惡性情節，刑罰提高為：",
+        options: [
+          "6 個月至 1 年",
+          "1 年至 5 年",
+          "2 年至 8 年",
+          "10 年至 20 年"
+        ],
+        correct: 2
+      },
+      {
+        id: 32,
+        difficulty: "進階",
+        text: "未滿 14 歲的未成年人被害，屬於哪一種情節？",
+        options: [
+          "正常情節",
+          "可減輕情節",
+          "特別可譴責／惡性情節",
+          "與案件無關"
+        ],
+        correct: 2
+      },
+      {
+        id: 33,
+        difficulty: "中等",
+        text: "若家庭暴力導致受害人身體完整性嚴重傷害（非死亡），刑罰可達：",
+        options: [
+          "3 個月至 1 年",
+          "2 年至 8 年或 3 年至 12 年（視情節而定）",
+          "6 個月至 2 年",
+          "無刑事責任"
+        ],
+        correct: 1
+      },
+      {
+        id: 34,
+        difficulty: "中等",
+        text: "家庭暴力導致死亡時，行為人可被判處：",
+        options: [
+          "3 年以下徒刑",
+          "5 至 15 年徒刑",
+          "15 年以上固定刑",
+          "罰金或社會服務"
+        ],
+        correct: 1
+      },
+      {
+        id: 35,
+        difficulty: "基礎",
+        text: "下列何者可作為家庭暴力罪的附加刑？",
+        options: [
+          "免除工作",
+          "禁止接觸受害人",
+          "減免稅款",
+          "限制旅遊"
+        ],
+        correct: 1
+      },
+      {
+        id: 36,
+        difficulty: "基礎",
+        text: "附加刑可科處的最長期間是：",
+        options: [
+          "1 年",
+          "3 年",
+          "5 年",
+          "10 年"
+        ],
+        correct: 2
+      },
+      {
+        id: 37,
+        difficulty: "中等",
+        text: "違反附加刑者可被判處：",
+        options: [
+          "罰金",
+          "最長 2 年徒刑或罰金",
+          "社會服務令",
+          "行政處分"
+        ],
+        correct: 1
+      },
+      {
+        id: 38,
+        difficulty: "進階",
+        text: "下列何者可導致被禁止行使親權？",
+        options: [
+          "受害人選擇搬家",
+          "侵害行為與其職能具重大關聯",
+          "受害人要求停止探視",
+          "侵害人欠債"
+        ],
+        correct: 1
+      },
+      {
+        id: 39,
+        difficulty: "基礎",
+        text: "禁止行使親權的期間為：",
+        options: [
+          "6 個月至 1 年",
+          "1 年至 5 年",
+          "5 年至 10 年",
+          "永久"
+        ],
+        correct: 1
+      },
+      {
+        id: 40,
+        difficulty: "中等",
+        text: "家庭暴力罪與其他罪競合時，應採用：",
+        options: [
+          "最輕的刑罰",
+          "家庭暴力法的刑罰為主",
+          "較重刑罰的規定",
+          "隨社工局決定"
+        ],
+        correct: 2
+      },
+      {
+        id: 41,
+        difficulty: "進階",
+        text: "非現行犯拘留可在何種情況下執行？",
+        options: [
+          "行為人行蹤不明",
+          "有繼續犯罪危險",
+          "受害人拒絕合作",
+          "行為人已被起訴"
+        ],
+        correct: 1
+      },
+      {
+        id: 42,
+        difficulty: "中等",
+        text: "成為家庭暴力案件中的「輔助人」的主要資格是：",
+        options: [
+          "任意社會團體",
+          "提供實際支援服務的社團",
+          "任何公益機構",
+          "地區委員會"
+        ],
+        correct: 1
+      },
+      {
+        id: 43,
+        difficulty: "中等",
+        text: "在何種情況下社團不能成為輔助人？",
+        options: [
+          "被害人明示反對",
+          "案件受媒體關注",
+          "受害人為未成年人",
+          "侵害人未被拘留"
+        ],
+        correct: 0
+      },
+      {
+        id: 44,
+        difficulty: "進階",
+        text: "如被害人已成為《刑事訴訟法典》下的輔助人，社團：",
+        options: [
+          "仍可加入",
+          "不可成為輔助人",
+          "須另行申請",
+          "自動加入程序"
+        ],
+        correct: 1
+      },
+      {
+        id: 45,
+        difficulty: "中等",
+        text: "法官可在審判時決定被害人於嫌犯不在場下作供，主要目的為：",
+        options: [
+          "減少時間",
+          "保護被害人",
+          "增加透明度",
+          "加重嫌犯刑責"
+        ],
+        correct: 1
+      },
+      {
+        id: 46,
+        difficulty: "中等",
+        text: "例外情況下，被害人作供時可由下列何者陪同？",
+        options: [
+          "商會代表",
+          "醫生、心理輔導員、家庭成員等",
+          "任意朋友",
+          "社團義工"
+        ],
+        correct: 1
+      },
+      {
+        id: 47,
+        difficulty: "進階",
+        text: "供未來備忘用的聲明主要用途為：",
+        options: [
+          "媒體發布",
+          "在未來審判中可讀取證言",
+          "讓侵害人提前知悉案件",
+          "作為警方內部資料"
+        ],
+        correct: 1
+      },
+      {
+        id: 48,
+        difficulty: "中等",
+        text: "在何種情況下可召開調解會議？",
+        options: [
+          "侵害人不同意",
+          "被害人不同意",
+          "預審法官認為合適，且雙方同意並能確保安全",
+          "社團要求即可"
+        ],
+        correct: 2
+      },
+      {
+        id: 49,
+        difficulty: "基礎",
+        text: "調解會議由誰主持？",
+        options: [
+          "社工局",
+          "行政長官",
+          "預審法官",
+          "檢察院"
+        ],
+        correct: 2
+      },
+      {
+        id: 50,
+        difficulty: "基礎",
+        text: "調解會議必須由哪些參與者出席？",
+        options: [
+          "僅法官",
+          "僅被害人",
+          "嫌犯、被害人及檢察院",
+          "社團及警察"
+        ],
+        correct: 2
+      },
+      {
+        id: 51,
+        difficulty: "中等",
+        text: "下列哪一項不是調解會議的目的？",
+        options: [
+          "讓嫌犯反省",
+          "讓嫌犯道歉",
+          "取得被害人原諒",
+          "討論侵害人刑期"
+        ],
+        correct: 3
+      },
+      {
+        id: 52,
+        difficulty: "基礎",
+        text: "社工局須於本法生效後多少年內提交法律審視報告？",
+        options: [
+          "1 年",
+          "2 年",
+          "3 年",
+          "5 年"
+        ],
+        correct: 2
+      },
+      {
+        id: 53,
+        difficulty: "基礎",
+        text: "法律審視報告可由誰協助制訂？",
+        options: [
+          "教育局",
+          "司法警察局",
+          "提供家庭暴力預防服務的社團",
+          "財政局"
+        ],
+        correct: 2
+      },
+      {
+        id: 54,
+        difficulty: "進階",
+        text: "法院與檢察院須將以下哪類裁判或批示送交社工局？",
+        options: [
+          "民事離婚裁判",
+          "交通違規判決",
+          "採取強制措施的裁判",
+          "商業糾紛判決"
+        ],
+        correct: 2
+      },
+      {
+        id: 55,
+        difficulty: "基礎",
+        text: "本法何時生效？",
+        options: [
+          "公佈後立即生效",
+          "公佈後 30 日",
+          "公佈後 120 日",
+          "公佈後 1 年"
+        ],
+        correct: 2
+      },
+      {
+        id: 56,
+        difficulty: "進階",
+        text: "家庭暴力罪中，哪些《刑法典》條文的情節可屬加重因素？",
+        options: [
+          "任何條文皆可",
+          "第一百二十九條第二款 b、c、f、g 項",
+          "交通法加重條文",
+          "公務員法處分條文"
+        ],
+        correct: 1
+      },
+      {
+        id: 57,
+        difficulty: "進階",
+        text: "未成年人面前進行傷害行為屬於：",
+        options: [
+          "減輕情節",
+          "正常情節",
+          "特別可譴責/惡性情節",
+          "無關情節"
+        ],
+        correct: 2
+      },
+      {
+        id: 58,
+        difficulty: "中等",
+        text: "預審法官在程序暫停期間可命令嫌犯：",
+        options: [
+          "出國",
+          "接受心理輔導或預防計劃",
+          "轉換職業",
+          "搬離澳門"
+        ],
+        correct: 1
+      },
+      {
+        id: 59,
+        difficulty: "中等",
+        text: "若嫌犯在程序中止期間因故意犯罪被判 3 年以上徒刑，程序將：",
+        options: [
+          "保持中止",
+          "自動結案",
+          "繼續進行",
+          "重新審視"
+        ],
+        correct: 2
+      },
+      {
+        id: 60,
+        difficulty: "中等",
+        text: "下列何者不屬於警察保護措施？",
+        options: [
+          "護送取回個人物品",
+          "護送到醫療機構",
+          "護送到社會服務設施",
+          "強制拘留受害人"
+        ],
+        correct: 3
+      },
+      {
+        id: 61,
+        difficulty: "基礎",
+        text: "個案跟進時須尊重：",
+        options: [
+          "公開透明原則",
+          "個案人士的隱私",
+          "媒體查詢",
+          "鄰居意見"
+        ],
+        correct: 1
+      },
+      {
+        id: 62,
+        difficulty: "進階",
+        text: "未成年人涉及危險情況時，介入應考量：",
+        options: [
+          "父母意願為主",
+          "兒童最大利益",
+          "學校要求",
+          "社團安排"
+        ],
+        correct: 1
+      },
+      {
+        id: 63,
+        difficulty: "中等",
+        text: "家庭暴力罪的刑罰與其他罪競合時，不影響下列何者適用？",
+        options: [
+          "主刑",
+          "民事賠償",
+          "附加刑與禁止親權規定",
+          "行政處罰"
+        ],
+        correct: 2
+      },
+      {
+        id: 64,
+        difficulty: "基礎",
+        text: "下列哪一項屬於家庭暴力的法律定義？",
+        options: [
+          "財務糾紛",
+          "身體、精神或性虐待",
+          "一般家庭爭吵",
+          "交通意外"
+        ],
+        correct: 1
+      },
+      {
+        id: 65,
+        difficulty: "中等",
+        text: "警察可應誰的要求採取保護措施？",
+        options: [
+          "受害人",
+          "處於危險者",
+          "社工局",
+          "以上皆是"
+        ],
+        correct: 3
+      },
+      {
+        id: 66,
+        difficulty: "進階",
+        text: "社工局可要求其他單位提交報告，是基於哪一項職能？",
+        options: [
+          "財務審計",
+          "跟進保護措施執行",
+          "刑事偵查",
+          "行政立法職能"
+        ],
+        correct: 1
+      },
+      {
+        id: 67,
+        difficulty: "中等",
+        text: "中央紀錄僅可載有：",
+        options: [
+          "所有細節，以利透明",
+          "僅法院許可的資料",
+          "達成目的所需的重要資料",
+          "侵害人公開資料"
+        ],
+        correct: 2
+      },
+      {
+        id: 68,
+        difficulty: "中等",
+        text: "社工局在家庭暴力保護中的角色包括：",
+        options: [
+          "作出刑事判決",
+          "執行一般保護措施",
+          "控告侵害人",
+          "干涉民事財產分配"
+        ],
+        correct: 1
+      },
+      {
+        id: 69,
+        difficulty: "進階",
+        text: "若侵害人違反附加刑中「禁止接觸」條件，可被：",
+        options: [
+          "行政處罰",
+          "再科處最高 2 年徒刑",
+          "裁罰金一次",
+          "取消澳門居留"
+        ],
+        correct: 1
+      },
+      {
+        id: 70,
+        difficulty: "基礎",
+        text: "提供緊急司法援助屬於：",
+        options: [
+          "行政措施",
+          "一般保護措施",
+          "修復性措施",
+          "附加刑"
+        ],
+        correct: 1
+      },
+      {
+        id: 71,
+        difficulty: "進階",
+        text: "公共衛生機構對侵害人追償費用的法律依據為：",
+        options: [
+          "行政裁量",
+          "本法第十六條",
+          "民事合約",
+          "稅務條例"
+        ],
+        correct: 1
+      },
+      {
+        id: 72,
+        difficulty: "中等",
+        text: "處於危險情況者的介入，應以何原則為優先？",
+        options: [
+          "侵害人利益",
+          "媒體關注程度",
+          "防止家庭暴力發生",
+          "社團建議"
+        ],
+        correct: 2
+      },
+      {
+        id: 73,
+        difficulty: "基礎",
+        text: "共同生活狀況下四親等旁系血親屬於：",
+        options: [
+          "不適用",
+          "親屬關係或等同關係",
+          "不屬家庭範圍",
+          "僅行政關係"
+        ],
+        correct: 1
+      },
+      {
+        id: 74,
+        difficulty: "中等",
+        text: "家暴案件中央紀錄須由哪一機構建立？",
+        options: [
+          "法院",
+          "司法警察局",
+          "社會工作局",
+          "教育局"
+        ],
+        correct: 2
+      },
+      {
+        id: 75,
+        difficulty: "進階",
+        text: "程序暫停時可變更的事項包括：",
+        options: [
+          "判刑",
+          "強制命令與行為規則",
+          "民事賠償",
+          "案件類別"
+        ],
+        correct: 1
+      },
+      {
+        id: 76,
+        difficulty: "中等",
+        text: "受害人及侵害人關係不包含：",
+        options: [
+          "前配偶",
+          "同住情侶",
+          "員工與雇主",
+          "有共同子女者"
+        ],
+        correct: 2
+      },
+      {
+        id: 77,
+        difficulty: "中等",
+        text: "家庭暴力介入不依賴於：",
+        options: [
+          "刑事定性",
+          "危險者意願",
+          "社工局掌握事實",
+          "社團通報"
+        ],
+        correct: 0
+      },
+      {
+        id: 78,
+        difficulty: "中等",
+        text: "一般保護措施可提供協助就學或就業，其目的為：",
+        options: [
+          "社工局行政管理",
+          "促進受害人生活安定",
+          "增加受害人稅務",
+          "加強警方權力"
+        ],
+        correct: 1
+      },
+      {
+        id: 79,
+        difficulty: "中等",
+        text: "精神殘疾人士介入時需：",
+        options: [
+          "按能力及智力水平調整方式",
+          "無須特別注意",
+          "一律按成人方式處理",
+          "先通知其雇主"
+        ],
+        correct: 0
+      },
+      {
+        id: 80,
+        difficulty: "中等",
+        text: "中央紀錄中不得包含：",
+        options: [
+          "研究所需資料",
+          "識別行為模式資料",
+          "與目的無關之資料",
+          "趨勢分析資料"
+        ],
+        correct: 2
+      },
+      {
+        id: 81,
+        difficulty: "中等",
+        text: "警方是否可應社工局要求執行保護措施？",
+        options: [
+          "不可",
+          "可",
+          "需法院批准",
+          "視侵害人意願"
+        ],
+        correct: 1
+      },
+      {
+        id: 82,
+        difficulty: "基礎",
+        text: "家庭暴力罪的性質屬於：",
+        options: [
+          "民事違約",
+          "刑事犯罪",
+          "行政違規",
+          "社會糾紛"
+        ],
+        correct: 1
+      },
+      {
+        id: 83,
+        difficulty: "中等",
+        text: "提供緊急經濟援助主要目的為：",
+        options: [
+          "懲罰侵害人",
+          "支援受害人渡過危機",
+          "設立基金會",
+          "推動市場經濟"
+        ],
+        correct: 1
+      },
+      {
+        id: 84,
+        difficulty: "進階",
+        text: "家庭暴力罪最重刑罰可達：",
+        options: [
+          "5 年",
+          "8 年",
+          "12 年",
+          "15 年"
+        ],
+        correct: 3
+      },
+      {
+        id: 85,
+        difficulty: "中等",
+        text: "若造成受害人死亡，刑罰屬：",
+        options: [
+          "輕罪",
+          "重罪",
+          "行政責任",
+          "無刑罰"
+        ],
+        correct: 1
+      },
+      {
+        id: 86,
+        difficulty: "基礎",
+        text: "下列哪項不是保護措施？",
+        options: [
+          "護送",
+          "緊急援助",
+          "心理輔導",
+          "強制判賠"
+        ],
+        correct: 3
+      },
+      {
+        id: 87,
+        difficulty: "基礎",
+        text: "家庭暴力可包括：",
+        options: [
+          "僅身體暴力",
+          "僅言語暴力",
+          "身體、精神、性虐待",
+          "經濟談判"
+        ],
+        correct: 2
+      },
+      {
+        id: 88,
+        difficulty: "基礎",
+        text: "警察可護送受害人回住所的目的為：",
+        options: [
+          "搜查證據",
+          "取回物品",
+          "施壓侵害人",
+          "做訪談"
+        ],
+        correct: 1
+      },
+      {
+        id: 89,
+        difficulty: "基礎",
+        text: "家庭暴力罪最低徒刑為：",
+        options: [
+          "1 個月",
+          "6 個月",
+          "1 年",
+          "2 年"
+        ],
+        correct: 2
+      },
+      {
+        id: 90,
+        difficulty: "進階",
+        text: "家庭暴力罪若呈惡性情節，最低刑期為：",
+        options: [
+          "6 個月",
+          "1 年",
+          "2 年",
+          "5 年"
+        ],
+        correct: 2
+      },
+      {
+        id: 91,
+        difficulty: "中等",
+        text: "未成年面前施暴屬：",
+        options: [
+          "減輕",
+          "加重",
+          "無影響",
+          "行政罰"
+        ],
+        correct: 1
+      },
+      {
+        id: 92,
+        difficulty: "基礎",
+        text: "一般保護措施包括：",
+        options: [
+          "免費獲得醫療護理",
+          "罰金",
+          "監禁",
+          "終止親權"
+        ],
+        correct: 0
+      },
+      {
+        id: 93,
+        difficulty: "中等",
+        text: "醫療費用可向誰追償？",
+        options: [
+          "受害人",
+          "社團",
+          "侵害人",
+          "媒體"
+        ],
+        correct: 2
+      },
+      {
+        id: 94,
+        difficulty: "中等",
+        text: "社工局可持續跟進：",
+        options: [
+          "商業發展",
+          "保護措施執行",
+          "警方勤務",
+          "社團財務"
+        ],
+        correct: 1
+      },
+      {
+        id: 95,
+        difficulty: "進階",
+        text: "若受害人拒絕任何支援，社工局：",
+        options: [
+          "不得介入",
+          "可在必要時介入",
+          "應立即結案",
+          "轉交學校處理"
+        ],
+        correct: 1
+      },
+      {
+        id: 96,
+        difficulty: "中等",
+        text: "危險情況下的跟進不得侵犯：",
+        options: [
+          "隱私",
+          "行政程序",
+          "市場自由",
+          "交通權"
+        ],
+        correct: 0
+      },
+      {
+        id: 97,
+        difficulty: "進階",
+        text: "強制措施可包括：",
+        options: [
+          "命令嫌犯遷出住所",
+          "命令受害人搬離住所",
+          "罰受害人賠償",
+          "限制受害人行動"
+        ],
+        correct: 0
+      },
+      {
+        id: 98,
+        difficulty: "進階",
+        text: "調解會議結果可導致：",
+        options: [
+          "判刑增加",
+          "永久撤銷案件",
+          "卷宗歸檔且不得重開訴訟",
+          "行政罰款"
+        ],
+        correct: 2
+      },
+      {
+        id: 99,
+        difficulty: "基礎",
+        text: "家庭暴力預防計劃由誰主導？",
+        options: [
+          "法院",
+          "社工局",
+          "行政長官",
+          "立法會"
+        ],
+        correct: 1
+      },
+      {
+        id: 100,
+        difficulty: "中等",
+        text: "家庭暴力罪程序適用範圍不包括：",
+        options: [
+          "家庭暴力罪",
+          "與其犯罪競合的案件",
+          "民事糾紛案件",
+          "可適用加重情節的案件"
+        ],
+        correct: 2
+      }
+    ];
+
+    // ========= 1.1 自動幫每題補上章節與簡易解析 =========
+    function inferChapter(id) {
+      if (id >= 1 && id <= 15) return 1;      // 一般規定、目的、定義
+      if (id >= 16 && id <= 23) return 2;     // 行政安排、社工局、中央紀錄
+      if (id >= 24 && id <= 29) return 4;     // 保護及援助、一般與警方措施
+      if (id >= 30 && id <= 40) return 5;     // 處罰制度、刑罰
+      if (id >= 41 && id <= 55) return 5;     // 程序與刑事相關
+      if (id >= 56 && id <= 80) return 5;     // 加重情節、措施細節
+      if (id >= 81 && id <= 100) return 5;    // 其他處罰與程序
+      return 1;
+    }
+
+    questions.forEach(q => {
+      if (!q.chapter) q.chapter = inferChapter(q.id);
+      if (!q.explanation) {
+        q.explanation = "請參考《預防及打擊家庭暴力法》相關條文理解本題重點。";
+      }
+    });
+
+    // ========= 2. LocalStorage Key =========
+    const STORAGE_RESULTS_KEY = "fv_results_v1";
+    const STORAGE_WRONG_KEY = "fv_wrong_questions_v1";
+
+    function getResults() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_RESULTS_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveResults(results) {
+      localStorage.setItem(STORAGE_RESULTS_KEY, JSON.stringify(results));
+    }
+    function getWrongSet() {
+      try { return new Set(JSON.parse(localStorage.getItem(STORAGE_WRONG_KEY) || "[]")); }
+      catch { return new Set(); }
+    }
+    function saveWrongSet(set) {
+      localStorage.setItem(STORAGE_WRONG_KEY, JSON.stringify(Array.from(set)));
+    }
+
+    // ========= 3. 工具函式 =========
+    function shuffle(array) {
+      const arr = array.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+    function sample(array, n) {
+      const arr = shuffle(array);
+      return arr.slice(0, Math.min(n, arr.length));
+    }
+
+    // ========= 4. 深色模式 =========
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeLabel = document.getElementById("theme-label");
+
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        document.body.classList.add("dark");
+        themeLabel.textContent = "淺色模式";
+      } else {
+        document.body.classList.remove("dark");
+        themeLabel.textContent = "深色模式";
+      }
+    }
+
+    const savedTheme = localStorage.getItem("fv_theme") || "light";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.body.classList.contains("dark") ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      localStorage.setItem("fv_theme", next);
+      applyTheme(next);
+    });
+
+    // ========= 5. 分頁切換 =========
+    const sections = {
+      home: document.getElementById("home"),
+      exam: document.getElementById("exam"),
+      practice: document.getElementById("practice"),
+      wrongbook: document.getElementById("wrongbook"),
+      stats: document.getElementById("stats")
+    };
+
+    function showSection(name) {
+      Object.entries(sections).forEach(([key, el]) => {
+        el.classList.toggle("hidden", key !== name);
+      });
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.section === name);
+      });
+      if (name === "stats") renderStats();
+      if (name === "wrongbook") renderWrongBook();
+      if (name === "exam") updateExamCounts();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => showSection(btn.dataset.section));
+    });
+    document.querySelectorAll("[data-section-jump]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.sectionJump;
+        showSection(target);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // ========= 6. QR Code =========
+    function createQRCode() {
+      const container = document.getElementById("qrcode");
+      container.innerHTML = "";
+      const url = window.location.href.split("#")[0];
+      new QRCode(container, { text: url, width: 160, height: 160 });
+    }
+    createQRCode();
+    document.getElementById("regen-qrcode").addEventListener("click", createQRCode);
+
+    // ========= 7. 通用：畫出題目列表 =========
+    function renderQuestionList(questionsArr, containerEl, mode, immediateFeedback) {
+      containerEl.innerHTML = "";
+      questionsArr.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.dataset.qid = q.id;
+
+        const header = document.createElement("div");
+        header.className = "question-header";
+
+        const indexSpan = document.createElement("span");
+        indexSpan.className = "q-index";
+        indexSpan.textContent = `第 ${idx + 1} 題`;
+
+        const diffSpan = document.createElement("span");
+        diffSpan.className = "q-difficulty";
+        diffSpan.textContent = q.difficulty || "";
+
+        header.appendChild(indexSpan);
+        header.appendChild(diffSpan);
+
+        const chapterSpan = document.createElement("div");
+        chapterSpan.className = "q-chapter";
+        if (q.chapter) {
+          const map = {
+            1: "第 1 章 · 一般規定",
+            2: "第 2 章 · 行政安排",
+            3: "第 3 章 · 預防",
+            4: "第 4 章 · 保護及援助",
+            5: "第 5 章 · 處罰制度",
+            6: "第 6 章 · 最後規定"
+          };
+          chapterSpan.textContent = map[q.chapter] || "";
+        }
+
+        const textDiv = document.createElement("div");
+        textDiv.className = "q-text";
+        textDiv.textContent = q.text;
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+
+        const explanationDiv = document.createElement("div");
+        explanationDiv.className = "explanation hidden";
+
+        q.options.forEach((opt, optIndex) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+          label.dataset.optionIndex = optIndex;
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `${mode}_q_${q.id}`;
+          radio.value = optIndex;
+
+          const letterSpan = document.createElement("span");
+          letterSpan.className = "option-letter";
+          letterSpan.textContent = String.fromCharCode(65 + optIndex) + ".";
+
+          const textSpan = document.createElement("span");
+          textSpan.textContent = opt;
+
+          label.appendChild(radio);
+          label.appendChild(letterSpan);
+          label.appendChild(textSpan);
+          optionsDiv.appendChild(label);
+
+          if (immediateFeedback) {
+            radio.addEventListener("change", () => {
+              optionsDiv.querySelectorAll(".option-label").forEach(l => {
+                l.classList.remove("correct", "incorrect", "unanswered");
+              });
+              if (optIndex === q.correct) {
+                label.classList.add("correct");
+              } else {
+                label.classList.add("incorrect");
+                const correctLabel = optionsDiv.querySelector(
+                  `.option-label[data-option-index="${q.correct}"]`
+                );
+                if (correctLabel) correctLabel.classList.add("correct");
+              }
+              explanationDiv.textContent = q.explanation || "本題暫無詳細解析。";
+              explanationDiv.classList.remove("hidden");
+            });
+          }
+        });
+
+        card.appendChild(header);
+        card.appendChild(chapterSpan);
+        card.appendChild(textDiv);
+        card.appendChild(optionsDiv);
+        if (mode !== "exam") card.appendChild(explanationDiv);
+
+        containerEl.appendChild(card);
+      });
+    }
+
+    // ========= 8. 正式考試模式 =========
+    const examQuestionsContainer = document.getElementById("exam-questions-container");
+    const examCountPill = document.getElementById("exam-count-pill");
+    const examTimerEl = document.getElementById("exam-timer");
+    const examStartBtn = document.getElementById("exam-start-btn");
+    const examSubmitBtn = document.getElementById("exam-submit-btn");
+    const examResultPanel = document.getElementById("exam-result");
+    const examScoreText = document.getElementById("exam-score-text");
+    const examStatusText = document.getElementById("exam-status-text");
+    const examDetailText = document.getElementById("exam-detail-text");
+    const examDurationSelect = document.getElementById("exam-duration");
+
+    let examQuestions = [];
+    let examTimer = null;
+    let examTimeLeft = 0;
+
+    function updateExamCounts() {
+      examCountPill.textContent = `題目數：${questions.length} 題（每題 1 分，80 分合格）`;
+    }
+    updateExamCounts();
+
+    function startExam() {
+      if (!questions.length) {
+        alert("目前題庫為空。");
+        return;
+      }
+      examQuestions = shuffle(questions);
+      renderQuestionList(examQuestions, examQuestionsContainer, "exam", false);
+      examResultPanel.classList.add("hidden");
+
+      const minutes = parseInt(examDurationSelect.value, 10) || 60;
+      examTimeLeft = minutes * 60;
+      if (examTimer) clearInterval(examTimer);
+      examTimer = setInterval(() => {
+        examTimeLeft--;
+        if (examTimeLeft <= 0) {
+          clearInterval(examTimer);
+          examTimeLeft = 0;
+          examTimerEl.textContent = "時間到，自動交卷中…";
+          gradeExam(true);
+        } else {
+          const m = String(Math.floor(examTimeLeft / 60)).padStart(2, "0");
+          const s = String(examTimeLeft % 60).padStart(2, "0");
+          examTimerEl.textContent = `剩餘時間：${m}:${s}`;
+        }
+      }, 1000);
+      const m = String(Math.floor(examTimeLeft / 60)).padStart(2, "0");
+      const s = String(examTimeLeft % 60).padStart(2, "0");
+      examTimerEl.textContent = `剩餘時間：${m}:${s}`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function gradeExam(auto = false) {
+      if (!examQuestions.length) {
+        alert("請先開始考試。");
+        return;
+      }
+      if (examTimer) clearInterval(examTimer);
+
+      let correctCount = 0;
+      let unansweredCount = 0;
+      const wrongSet = getWrongSet();
+
+      document
+        .querySelectorAll("#exam-questions-container .option-label")
+        .forEach(label => label.classList.remove("correct", "incorrect", "unanswered"));
+
+      examQuestions.forEach(q => {
+        const card = examQuestionsContainer.querySelector(
+          `.question-card[data-qid="${q.id}"]`
+        );
+        const radios = card.querySelectorAll(`input[name="exam_q_${q.id}"]`);
+        let selectedIndex = null;
+        radios.forEach(r => { if (r.checked) selectedIndex = Number(r.value); });
+        const labels = card.querySelectorAll(".option-label");
+
+        if (selectedIndex === null) {
+          unansweredCount++;
+          labels[q.correct].classList.add("correct", "unanswered");
+          wrongSet.add(q.id);
+        } else if (selectedIndex === q.correct) {
+          correctCount++;
+          labels[selectedIndex].classList.add("correct");
+          if (wrongSet.has(q.id)) wrongSet.delete(q.id);
+        } else {
+          labels[selectedIndex].classList.add("incorrect");
+          labels[q.correct].classList.add("correct");
+          wrongSet.add(q.id);
+        }
+      });
+
+      saveWrongSet(wrongSet);
+
+      const total = examQuestions.length;
+      const score = correctCount;
+      const pass = score >= 80;
+
+      const results = getResults();
+      results.push({ timestamp: Date.now(), mode: "exam", score, total });
+      saveResults(results);
+
+      examResultPanel.classList.remove("hidden");
+      examScoreText.textContent = `你的得分：${score} / ${total}`;
+      examStatusText.textContent = pass ? "結果：合格 🎉" : "結果：未達合格標準 📝";
+      examStatusText.className = "result-status " + (pass ? "pass" : "fail");
+      examDetailText.textContent =
+        `答對 ${correctCount} 題，未作答 ${unansweredCount} 題。合格標準為 80 分。`;
+
+      examTimerEl.textContent = auto ? "考試已自動交卷" : "考試已結束";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    examStartBtn.addEventListener("click", startExam);
+    examSubmitBtn.addEventListener("click", () => gradeExam(false));
+
+    // ========= 9. 練習模式 =========
+    const practiceCountPill = document.getElementById("practice-count-pill");
+    const practiceChapterSelect = document.getElementById("practice-chapter");
+    const practiceCountInput = document.getElementById("practice-count");
+    const practiceStartBtn = document.getElementById("practice-start-btn");
+    const practiceClearBtn = document.getElementById("practice-clear-btn");
+    const practiceQuestionsContainer = document.getElementById("practice-questions-container");
+
+    practiceCountPill.textContent = `題庫總數：${questions.length} 題，可自由抽題練習。`;
+
+    function startPractice() {
+      if (!questions.length) {
+        alert("目前題庫為空。");
+        return;
+      }
+      const chapterVal = practiceChapterSelect.value;
+      let filtered = questions;
+      if (chapterVal !== "all") {
+        const chapNum = Number(chapterVal);
+        filtered = questions.filter(q => q.chapter === chapNum);
+      }
+      const count = Number(practiceCountInput.value) || 10;
+      const chosen = sample(filtered, count);
+      renderQuestionList(chosen, practiceQuestionsContainer, "practice", true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearPractice() {
+      practiceQuestionsContainer.innerHTML = "";
+    }
+
+    practiceStartBtn.addEventListener("click", startPractice);
+    practiceClearBtn.addEventListener("click", clearPractice);
+
+    // ========= 10. 錯題本 =========
+    const wrongCountPill = document.getElementById("wrong-count-pill");
+    const wrongRefreshBtn = document.getElementById("wrong-refresh-btn");
+    const wrongClearBtn = document.getElementById("wrong-clear-btn");
+    const wrongQuestionsContainer = document.getElementById("wrong-questions-container");
+
+    function renderWrongBook() {
+      const wrongSet = getWrongSet();
+      const wrongIds = Array.from(wrongSet);
+      wrongCountPill.textContent = `目前錯題數：${wrongIds.length} 題`;
+      wrongQuestionsContainer.innerHTML = "";
+
+      if (!wrongIds.length) {
+        const emptyCard = document.createElement("div");
+        emptyCard.className = "card";
+        emptyCard.innerHTML = "<p>暫時沒有錯題記錄，先去正式考試或練習幾題吧 👍</p>";
+        wrongQuestionsContainer.appendChild(emptyCard);
+        return;
+      }
+
+      const wrongQuestions = questions.filter(q => wrongSet.has(q.id));
+      renderQuestionList(wrongQuestions, wrongQuestionsContainer, "wrong", true);
+    }
+
+    wrongRefreshBtn.addEventListener("click", renderWrongBook);
+    wrongClearBtn.addEventListener("click", () => {
+      if (!confirm("確定要清除所有錯題記錄嗎？")) return;
+      saveWrongSet(new Set());
+      renderWrongBook();
+    });
+
+    // ========= 11. 成績統計 =========
+    let scoreChart = null;
+    let passRateChart = null;
+
+    function renderStats() {
+      const results = getResults();
+      const statsSummary = document.getElementById("stats-summary");
+
+      if (!results.length) {
+        statsSummary.textContent = "目前尚無任何正式考試紀錄。請先到「正式考試」完成一次測驗。";
+        if (scoreChart) scoreChart.destroy();
+        if (passRateChart) passRateChart.destroy();
+        return;
+      }
+
+      const scores = results.map(r => r.score);
+      const labels = results.map((r, idx) => {
+        const d = new Date(r.timestamp);
+        const mm = d.getMonth() + 1;
+        const dd = d.getDate();
+        const hh = d.getHours().toString().padStart(2, "0");
+        const mi = d.getMinutes().toString().padStart(2, "0");
+        return `${idx + 1} 次 (${mm}/${dd} ${hh}:${mi})`;
+      });
+
+      const maxScore = Math.max(...scores);
+      const lastScore = scores[scores.length - 1];
+      const passCount = results.filter(r => r.score >= 80).length;
+      const passRate = Math.round((passCount / results.length) * 100);
+
+      statsSummary.textContent =
+        `已完成 ${results.length} 次正式測驗，最近一次得分 ${lastScore} 分，最佳成績 ${maxScore} 分，合格率約 ${passRate}%。`;
+
+      const scoreCtx = document.getElementById("score-chart").getContext("2d");
+      const passCtx = document.getElementById("pass-rate-chart").getContext("2d");
+
+      if (scoreChart) scoreChart.destroy();
+      if (passRateChart) passRateChart.destroy();
+
+      scoreChart = new Chart(scoreCtx, {
+        type: "line",
+        data: {
+          labels,
+          datasets: [{ label: "得分", data: scores, tension: 0.2 }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: { beginAtZero: true, suggestedMax: 100 }
+          }
+        }
+      });
+
+      passRateChart = new Chart(passCtx, {
+        type: "doughnut",
+        data: {
+          labels: ["合格（≥80）", "未合格"],
+          datasets: [{ data: [passCount, results.length - passCount] }]
+        },
+        options: { responsive: true }
+      });
+    }
+
+    document.getElementById("stats-refresh-btn").addEventListener("click", renderStats);
+    document.getElementById("stats-clear-btn").addEventListener("click", () => {
+      if (!confirm("確定要清除所有成績紀錄嗎？此動作無法復原。")) return;
+      saveResults([]);
+      renderStats();
+    });
+
+    // ========= 初始化：顯示首頁 =========
+    showSection("home");
+  </script>
+</body>
+</html>
